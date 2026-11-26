@@ -1,13 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net48</TargetFramework>
     <RootNamespace>Warpinator</RootNamespace>
     <AssemblyName>Warpinator</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
     <StartupObject>Warpinator.Program</StartupObject>
     <ApplicationIcon>Resources\warplogo.ico</ApplicationIcon>
   </PropertyGroup>
@@ -21,33 +23,33 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BouncyCastle.Cryptography" Version="2.6.2" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.2" />
     <PackageReference Include="Common.Logging" Version="3.4.1" />
-    <PackageReference Include="Common.Logging.Core" Version="3.4.1" />
-    <PackageReference Include="Google.Protobuf" Version="3.34.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.36.1" />
     <PackageReference Include="Grpc" Version="2.46.6" />
     <PackageReference Include="Grpc.Core" Version="2.46.6" />
-    <PackageReference Include="Grpc.Core.Api" Version="2.76.0" />
-    <PackageReference Include="Grpc.Tools" Version="2.78.0" PrivateAssets="all" />
+    <PackageReference Include="Grpc.Core.Api" Version="2.83.0" />
+    <PackageReference Include="Grpc.Tools">
+      <Version>2.83.0</Version>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="IPNetwork2" Version="2.6.618" />
-    <PackageReference Include="Makaretu.Dns" Version="2.0.1" />
     <PackageReference Include="Makaretu.Dns.Multicast" Version="0.27.0" />
     <PackageReference Include="NaCl.Net" Version="0.1.13" />
-    <PackageReference Include="QRCoder" Version="1.7.0" />
-    <PackageReference Include="SimpleBase" Version="2.1.0" />
+    <PackageReference Include="QRCoder" Version="1.8.0" />
     <PackageReference Include="zlib.net-mutliplatform" Version="1.1.0" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="System.Design" />
-    <Reference Include="System.Deployment" />
     <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Security" />
     <Reference Include="System.Web" />
     <Reference Include="System.Windows" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="WindowsBase" />
   </ItemGroup>
 
   <ItemGroup>
@@ -60,6 +62,24 @@
       <Isolated>False</Isolated>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Strings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>
@@ -97,136 +117,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="AboutBox.Designer.cs">
-      <DependentUpon>AboutBox.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Controls\TransferPanel.Designer.cs">
-      <DependentUpon>TransferPanel.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </Compile>
-    <Compile Update="ManualConnectDialog.Designer.cs">
-      <DependentUpon>ManualConnectDialog.cs</DependentUpon>
-    </Compile>
-    <Compile Update="SettingsForm.Designer.cs">
-      <DependentUpon>SettingsForm.cs</DependentUpon>
-    </Compile>
-    <Compile Update="TransferForm.Designer.cs">
-      <DependentUpon>TransferForm.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <Compile Update="Resources\Strings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Strings.resx</DependentUpon>
-    </Compile>
-    <Compile Update="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <SubType>Designer</SubType>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Resources\Strings.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Update="AboutBox.resx">
-      <DependentUpon>AboutBox.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Controls\TransferPanel.resx">
-      <DependentUpon>TransferPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Controls\TransferPanel.cs.resx">
-      <DependentUpon>TransferPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Controls\TransferPanel.it.resx">
-      <DependentUpon>TransferPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Controls\TransferPanel.zh-CN.resx">
-      <DependentUpon>TransferPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Controls\TransferPanel.pt-BR.resx">
-      <DependentUpon>TransferPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Form1.cs.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Form1.it.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Form1.zh-CN.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Form1.pt-BR.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="ManualConnectDialog.resx">
-      <DependentUpon>ManualConnectDialog.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="ManualConnectDialog.cs.resx">
-      <DependentUpon>ManualConnectDialog.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="ManualConnectDialog.zh-CN.resx">
-      <DependentUpon>ManualConnectDialog.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="ManualConnectDialog.pt-BR.resx">
-      <DependentUpon>ManualConnectDialog.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="SettingsForm.resx">
-      <DependentUpon>SettingsForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="SettingsForm.cs.resx">
-      <DependentUpon>SettingsForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="SettingsForm.it.resx">
-      <DependentUpon>SettingsForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="SettingsForm.zh-CN.resx">
-      <DependentUpon>SettingsForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="SettingsForm.pt-BR.resx">
-      <DependentUpon>SettingsForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="TransferForm.resx">
-      <DependentUpon>TransferForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="TransferForm.cs.resx">
-      <DependentUpon>TransferForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="TransferForm.it.resx">
-      <DependentUpon>TransferForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="TransferForm.zh-CN.resx">
-      <DependentUpon>TransferForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Update="TransferForm.pt-BR.resx">
-      <DependentUpon>TransferForm.cs</DependentUpon>
-    </EmbeddedResource>
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Update="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
+    <Content Include="Resources\warplogo.ico" />
   </ItemGroup>
 
 </Project>
