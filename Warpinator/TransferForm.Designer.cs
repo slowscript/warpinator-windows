@@ -128,7 +128,9 @@ namespace Warpinator
             // btnBrowseDir
             // 
             resources.ApplyResources(this.btnBrowseDir, "btnBrowseDir");
+            this.btnBrowseDir.BackgroundImage = global::Warpinator.Properties.Resources.folder;
             this.btnBrowseDir.Name = "btnBrowseDir";
+            this.toolTip.SetToolTip(this.btnBrowseDir, resources.GetString("btnBrowseDir.ToolTip"));
             this.btnBrowseDir.UseVisualStyleBackColor = true;
             this.btnBrowseDir.Click += new System.EventHandler(this.BtnBrowseDir_Click);
             // 

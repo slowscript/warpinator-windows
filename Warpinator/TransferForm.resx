@@ -298,7 +298,7 @@
     <value>12, 379</value>
   </data>
   <data name="btnBrowse.Size" type="System.Drawing.Size, System.Drawing">
-    <value>75, 23</value>
+    <value>72, 23</value>
   </data>
   <data name="btnBrowse.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -414,17 +414,23 @@
   <data name="btnBrowseDir.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
   </data>
+  <data name="btnBrowseDir.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
   <data name="btnBrowseDir.Location" type="System.Drawing.Point, System.Drawing">
-    <value>85, 379</value>
+    <value>81, 379</value>
   </data>
   <data name="btnBrowseDir.Size" type="System.Drawing.Size, System.Drawing">
-    <value>19, 23</value>
+    <value>23, 23</value>
   </data>
   <data name="btnBrowseDir.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
   </data>
-  <data name="btnBrowseDir.Text" xml:space="preserve">
-    <value>+</value>
+  <metadata name="toolTip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="btnBrowseDir.ToolTip" xml:space="preserve">
+    <value>Browse folders</value>
   </data>
   <data name="&gt;&gt;btnBrowseDir.Name" xml:space="preserve">
     <value>btnBrowseDir</value>
@@ -483,9 +489,6 @@
   <data name="btnClear.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
   </data>
-  <metadata name="toolTip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
   <data name="btnClear.ToolTip" xml:space="preserve">
     <value>Clear completed transfers from list</value>
   </data>

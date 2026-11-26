@@ -164,7 +164,7 @@
     <value />
   </data>
   <data name="btnBrowseDir.ToolTip" xml:space="preserve">
-    <value />
+    <value>Procházet složky</value>
   </data>
   <data name="btnReconnect.Location" type="System.Drawing.Point, System.Drawing">
     <value>300, 28</value>
